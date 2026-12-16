@@ -1,46 +1,32 @@
-# Flight Finder Crew
+# Flight search with CrewAI
 
-A multi-agent flight finder: describe a trip in plain language ("SFO to JFK on
-2026-09-21") and a two-agent crew builds the Kayak search, loads the
-JavaScript-heavy results page in a remote headless browser, extracts the top five
-flights, and hands you a ranked summary — all through a Streamlit chat UI, with a
-local DeepSeek-R1 model doing the reasoning.
+Describe a route and travel date in Streamlit. One CrewAI agent searches Kayak through a remote browser and extracts up to five flights. A second agent ranks and summarizes the results. Both use DeepSeek-R1 through local Ollama.
 
 ## Why
 
-Most of the useful web — flight aggregators included — has no public API, so an
-agent that plans real-world tasks needs a browser. This project shows the minimal
-useful shape of that pattern: one agent that owns tools (URL construction +
-headless browsing) and extracts structured facts, one agent that owns presentation,
-and a local LLM so nothing leaves your machine except the browser session.
+Kayak renders results with JavaScript. The browser tool loads the page before
+extracting the text for the local model. Search details are sent to the
+remote browser and the travel site.
 
 ## Architecture
 
-```mermaid
-flowchart LR
-    U[Streamlit chat<br/>app.py] --> S[Flight Search Agent]
-    S -->|Kayak tool| K[kayak.py<br/>search URL]
-    S -->|Browserbase tool| B[browser_tool.py<br/>remote headless Chromium]
-    B -->|page text| S
-    S -->|top 5 flights| M[Summarisation Agent]
-    M -->|ranked summary| U
-    L[(Ollama<br/>deepseek-r1)] -.-> S & M
-```
+![Flight search with CrewAI workflow from Ollama to kayak.py](docs/architecture.svg)
 
 ## Code map
 
 | File | Responsibility |
 | --- | --- |
-| `src/kayak.py` | Pure function turning airport codes + dates into a Kayak search URL |
-| `src/browser_tool.py` | CrewAI tool: opens a URL in a Browserbase remote Chromium session via Playwright CDP and returns the rendered page text |
-| `src/crew.py` | Defines the LLM (Ollama/DeepSeek-R1), both agents, both tasks, and the sequential crew |
-| `app.py` | Streamlit chat interface calling `find_flights()` |
-| `tests/test_kayak.py` | Unit tests for the URL builder |
+| [`src/kayak.py`](src/kayak.py) | Pure function turning airport codes + dates into a Kayak search URL |
+| [`src/browser_tool.py`](src/browser_tool.py) | CrewAI tool: opens a URL in a Browserbase remote Chromium session via Playwright CDP and returns the rendered page text |
+| [`src/crew.py`](src/crew.py) | Defines the LLM (Ollama/DeepSeek-R1), both agents, both tasks, and the sequential crew |
+| [`app.py`](app.py) | Streamlit chat interface calling `find_flights()` |
+| [`tests/test_kayak.py`](tests/test_kayak.py) | Unit tests for the URL builder |
 
 ## Setup and run
 
 1. Install dependencies: `pip install -r requirements.txt`
-2. Serve the model locally: `ollama pull deepseek-r1 && ollama serve`
+2. Start Ollama if it is not already running (`ollama serve`). In a second
+   terminal, run `ollama pull deepseek-r1` and continue with the steps below.
 3. Set browser credentials (placeholders — get them from your
    [Browserbase](https://www.browserbase.com) dashboard):
 
