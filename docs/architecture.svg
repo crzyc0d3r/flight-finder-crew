@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="770" height="701" viewBox="0 0 770 701" role="img" aria-labelledby="title description">
+  <title id="title">Flight search with CrewAI workflow from Ollama to kayak.py</title>
+  <desc id="description">Streamlit chat app.py → Flight Search Agent. Flight Search Agent → kayak.py search URL (Kayak tool). Flight Search Agent → browser_tool.py remote headless Chromium (Browserbase tool). browser_tool.py remote headless Chromium → Flight Search Agent (page text). Flight Search Agent → Summarisation Agent (top 5 flights). Summarisation Agent → Streamlit chat app.py (ranked summary). Ollama deepseek-r1 → Flight Search Agent. Ollama deepseek-r1 → Summarisation Agent.</desc>
+  <style>
+    svg{--bg:#f8fafc;--outline:#c8d7e6;--surface:#fff;--ink:#102947;--soft:#38516c;--border:#a4b9cf;--inverted:#fff;--slate:#526e8a;--cluster:#eef3f9;--tile:#fff}
+    .blue{color:#255cbd}.green{color:#007569}.violet{color:#6747b3}.amber{color:#aa4d11}.red{color:#af3947}.ink{color:var(--ink)}.gray{color:var(--slate)}
+    .page{fill:var(--bg);stroke:var(--outline);stroke-width:1.8}.panel{fill:var(--cluster);stroke:var(--border);stroke-width:1.5;stroke-dasharray:6 5}
+    .node{fill:var(--surface);stroke:currentColor;stroke-opacity:.62;stroke-width:1.8}
+    text{font-family:"Segoe UI","Helvetica Neue",Arial,sans-serif;text-anchor:middle;font-size:18px;font-weight:600;fill:var(--ink)}
+    .sub{font-size:17px;font-weight:400;fill:var(--soft)}.head{font-size:17px;fill:var(--soft)}.badge{font-size:16px;fill:currentColor}
+    .edge,.glyph{stroke:currentColor;stroke-width:2.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+    .dash{stroke-dasharray:7 6}.edge-bg{stroke:var(--bg);stroke-width:6;fill:none}.arrow{fill:currentColor;stroke:currentColor;stroke-width:1;stroke-linejoin:round}
+    .well{fill:currentColor;fill-opacity:.10}.pill{fill:var(--tile);stroke:currentColor;stroke-opacity:.36;stroke-width:1.2}
+    .ink .node{fill:var(--ink);stroke:var(--ink)}.ink text{fill:var(--inverted)}.ink use{color:var(--inverted)}.ink .well{fill:var(--inverted);fill-opacity:.15}
+    @media(prefers-color-scheme:dark){
+      svg{--bg:#0e1928;--outline:#344862;--surface:#1a2b41;--ink:#e2efff;--soft:#c4d4e9;--border:#526b88;--inverted:#10213a;--slate:#a3bad2;--cluster:#132235;--tile:#14243a}
+      .blue{color:#94baff}.green{color:#64dfc6}.violet{color:#c4adff}.amber{color:#ffbc7f}.red{color:#ff9eac}
+    }
+  </style>
+  <defs>
+    <g id="i-bars" class="glyph"><path d="M7 5v36h36M15 32v-9m11 9V9m11 23V17" stroke-width="4"/></g>
+    <g id="i-code" class="glyph"><path d="M14 12 3 24l11 12m20-24 11 12-11 12M29 6 19 42"/></g>
+    <g id="i-db" class="glyph"><ellipse cx="24" cy="10" rx="17" ry="6"/><path d="M7 10v28c0 8 34 8 34 0V10M7 24c0 8 34 8 34 0"/></g>
+    <g id="i-search" class="glyph"><circle cx="20" cy="20" r="15"/><path d="M31 31l13 13M13 21l4 4 10-11"/></g>
+    <g id="i-wave" class="glyph"><path d="M4 21v6m7-15v24m7-32v40m7-28v16m7-23v30m7-23v16m6-11v6" stroke-width="4"/></g>
+  </defs>
+  <rect x="1" y="1" width="768" height="699" rx="22" class="page"/>
+  <g transform="translate(26 26)">
+    <g class="gray"><path d="M207.43,76.34 C223.72,88.41 241.88,101.86 258.57,114.22" class="edge-bg"/><path d="M207.43,76.34 C223.72,88.41 241.88,101.86 258.57,114.22" class="edge"/><polygon class="arrow" points="260.56,111.2 266.69,120.23 256.27,117"/></g>
+    <g class="gray"><path d="M438.24,176.74 C479.22,185.68 517.62,197.98 530,214 589.26,290.67 495.56,390.99 427.52,448.69" class="edge-bg"/><path d="M438.24,176.74 C479.22,185.68 517.62,197.98 530,214 589.26,290.67 495.56,390.99 427.52,448.69" class="edge"/><polygon class="arrow" points="430.09,451.24 419.87,455.06 425.48,445.7"/></g>
+    <g class="gray"><path d="M339.72,191.43 C344.07,198.59 348.12,206.31 351,214 356.49,228.67 360.11,245.11 362.49,260.69" class="edge-bg"/><path d="M339.72,191.43 C344.07,198.59 348.12,206.31 351,214 356.49,228.67 360.11,245.11 362.49,260.69" class="edge"/><polygon class="arrow" points="366.05,260.11 363.83,270.79 358.9,261.05"/></g>
+    <g class="gray"><path d="M260.36,274.65 C253.19,267.96 246.89,260.43 242,252 233.53,237.39 234.53,229.15 242,214 244.15,209.64 246.82,205.53 249.85,201.66" class="edge-bg"/><path d="M260.36,274.65 C253.19,267.96 246.89,260.43 242,252 233.53,237.39 234.53,229.15 242,214 244.15,209.64 246.82,205.53 249.85,201.66" class="edge"/><polygon class="arrow" points="246.97,199.48 256.59,194.33 252.28,204.36"/></g>
+    <g class="gray"><path d="M249.02,191.18 C241.4,197.71 234.69,205.29 230,214 218.45,235.44 191.32,162.75 237,435 244.61,480.34 241.22,495.93 267,534 276.49,548.03 289.19,560.79 302.35,571.8" class="edge-bg"/><path d="M249.02,191.18 C241.4,197.71 234.69,205.29 230,214 218.45,235.44 191.32,162.75 237,435 244.61,480.34 241.22,495.93 267,534 276.49,548.03 289.19,560.79 302.35,571.8" class="edge"/><polygon class="arrow" points="304.54,568.94 310.36,578.17 300.06,574.58"/></g>
+    <g class="gray"><path d="M234.25,596.88 C129.17,579.49 0,547.78 0,497 0,156 0,156 0,156 0,124.76 20.23,100.87 46.17,83.08" class="edge-bg"/><path d="M234.25,596.88 C129.17,579.49 0,547.78 0,497 0,156 0,156 0,156 0,124.76 20.23,100.87 46.17,83.08" class="edge"/><polygon class="arrow" points="44.06,80.15 54.69,77.69 47.92,86.25"/></g>
+    <g class="violet"><path d="M452.53,76.34 C431,88.81 406.92,102.76 384.99,115.46" class="edge-bg"/><path d="M452.53,76.34 C431,88.81 406.92,102.76 384.99,115.46" class="edge dash"/><polygon class="arrow" points="386.84,118.56 376.12,120.6 383.23,112.32"/></g>
+    <g class="violet"><path d="M607.8,55.74 C661.06,71.39 718,100.99 718,156 718,156 718,156 718,497 718,542.62 609.94,573.64 513.74,592.21" class="edge-bg"/><path d="M607.8,55.74 C661.06,71.39 718,100.99 718,156 718,156 718,156 718,497 718,542.62 609.94,573.64 513.74,592.21" class="edge dash"/><polygon class="arrow" points="514.6,595.71 503.82,594.08 513.27,588.63"/></g>
+    <g class="green"><rect class="node" x="58.5" y="0" width="197" height="76" rx="14"/><circle class="well" cx="89.5" cy="38" r="20"/><use xlink:href="#i-wave" transform="translate(76.3,24.8) scale(.55)"/><text x="178" y="32.5" class="main">Streamlit chat</text><text x="178" y="55.5" class="sub">app.py</text></g>
+    <g class="blue"><rect class="node" x="192" y="123" width="246" height="68" rx="14"/><circle class="well" cx="223" cy="157" r="20"/><use xlink:href="#i-search" transform="translate(209.8,143.8) scale(.55)"/><text x="336" y="163" class="main">Flight Search Agent</text></g>
+    <g class="ink"><rect class="node" x="281" y="458" width="172" height="76" rx="14"/><circle class="well" cx="312" cy="496" r="20"/><use xlink:href="#i-search" transform="translate(298.8,482.8) scale(.55)"/><text x="388" y="490.5" class="main">kayak.py</text><text x="388" y="513.5" class="sub">search URL</text></g>
+    <g class="blue"><rect class="node" x="257.5" y="275" width="219" height="99" rx="14"/><circle class="well" cx="288.5" cy="324.5" r="20"/><use xlink:href="#i-code" transform="translate(275.3,311.3) scale(.55)"/><text x="388" y="307.5" class="main">browser_tool.py</text><text x="388" y="330.5" class="sub">remote headless</text><text x="388" y="353.5" class="sub">Chromium</text></g>
+    <g class="green"><rect class="node" x="234.5" y="581" width="265" height="68" rx="14"/><circle class="well" cx="265.5" cy="615" r="20"/><use xlink:href="#i-bars" transform="translate(252.3,601.8) scale(.55)"/><text x="388" y="621" class="main">Summarisation Agent</text></g>
+    <g class="ink"><rect class="node" x="426.5" y="0" width="181" height="76" rx="14"/><circle class="well" cx="457.5" cy="38" r="20"/><use xlink:href="#i-db" transform="translate(444.3,24.8) scale(.55)"/><text x="538" y="32.5" class="main">Ollama</text><text x="538" y="55.5" class="sub">deepseek-r1</text></g>
+    <g class="gray"><rect class="pill" x="552.21" y="309.5" width="104" height="30" rx="10"/><text x="604.21" y="330.1" class="badge">Kayak tool</text></g>
+    <g class="gray"><rect class="pill" x="364.49" y="218" width="156" height="30" rx="10"/><text x="442.49" y="238.6" class="badge">Browserbase tool</text></g>
+    <g class="gray"><rect class="pill" x="246" y="218" width="95" height="30" rx="10"/><text x="293.5" y="238.6" class="badge">page text</text></g>
+    <g class="gray"><rect class="pill" x="241" y="401" width="116" height="30" rx="10"/><text x="299" y="421.6" class="badge">top 5 flights</text></g>
+    <g class="gray"><rect class="pill" x="4" y="309.5" width="152" height="30" rx="10"/><text x="80" y="330.1" class="badge">ranked summary</text></g>
+  </g>
+</svg>
